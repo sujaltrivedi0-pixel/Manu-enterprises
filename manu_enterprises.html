@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manu Enterprises – Power Backup Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-deep: #0a1628;
+  --blue-mid: #0f3460;
+  --blue-bright: #1565c0;
+  --blue-electric: #1e88e5;
+  --orange: #f57c00;
+  --orange-bright: #ff9800;
+  --orange-light: #ffb74d;
+  --white: #ffffff;
+  --off-white: #f8f9fc;
+  --gray-light: #eef1f7;
+  --gray: #8899aa;
+  --text: #1a2332;
+  --shadow: rgba(10,22,40,0.12);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 999;
+  background: rgba(10,22,40,0.96); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 68px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, var(--orange), var(--orange-bright)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.nav-logo span { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--white); }
+.nav-logo span em { color: var(--orange-bright); font-style: normal; }
+.nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.88rem; font-weight: 400; padding: 6px 14px; border-radius: 6px; transition: color 0.2s, background 0.2s; }
+.nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+.nav-cta { background: var(--orange) !important; color: var(--white) !important; font-weight: 600 !important; padding: 8px 20px !important; border-radius: 8px !important; }
+.nav-cta:hover { background: var(--orange-bright) !important; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; }
+.mobile-menu { display: none; position: fixed; top: 68px; left: 0; width: 100%; background: var(--blue-deep); z-index: 998; padding: 16px 5% 24px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.mobile-menu.open { display: block; }
+.mobile-menu a { display: block; color: rgba(255,255,255,0.8); text-decoration: none; padding: 12px 0; font-size: 0.95rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.mobile-menu a:hover { color: var(--orange-bright); }
+
+/* HERO */
+#home { min-height: 100vh; background: linear-gradient(135deg, var(--blue-deep) 0%, #0d2248 50%, #0f3460 100%); position: relative; overflow: hidden; display: flex; align-items: center; padding: 120px 5% 80px; }
+.hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(30,136,229,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(30,136,229,0.07) 1px, transparent 1px); background-size: 60px 60px; }
+.hero-glow { position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(245,124,0,0.18) 0%, transparent 70%); right: -100px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.hero-glow2 { position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(30,136,229,0.2) 0%, transparent 70%); left: 10%; top: 20%; pointer-events: none; }
+.hero-content { position: relative; z-index: 2; max-width: 680px; animation: fadeUp 0.8s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(245,124,0,0.15); border: 1px solid rgba(245,124,0,0.35); color: var(--orange-light); padding: 6px 16px; border-radius: 50px; font-size: 0.82rem; font-weight: 500; margin-bottom: 24px; animation: fadeUp 0.8s 0.1s ease both; }
+.hero-badge::before { content: '⚡'; }
+.hero-title { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.12; color: var(--white); margin-bottom: 20px; animation: fadeUp 0.8s 0.2s ease both; }
+.hero-title .accent { color: var(--orange-bright); }
+.hero-subtitle { font-size: 1.1rem; line-height: 1.7; color: rgba(255,255,255,0.65); max-width: 540px; margin-bottom: 36px; animation: fadeUp 0.8s 0.3s ease both; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 14px; animation: fadeUp 0.8s 0.4s ease both; }
+.btn-primary { background: linear-gradient(135deg, var(--orange), var(--orange-bright)); color: var(--white); border: none; padding: 14px 32px; border-radius: 10px; font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 24px rgba(245,124,0,0.35); transition: transform 0.2s, box-shadow 0.2s; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,124,0,0.45); }
+.btn-secondary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: var(--white); padding: 14px 32px; border-radius: 10px; font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s, border-color 0.2s; }
+.btn-secondary:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.35); }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 52px; animation: fadeUp 0.8s 0.5s ease both; }
+.stat-number { font-family: 'Syne', sans-serif; font-size: 1.9rem; font-weight: 800; color: var(--orange-bright); }
+.stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+.hero-image-wrap { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); width: 420px; height: 420px; animation: fadeUp 0.8s 0.3s ease both; display: flex; align-items: center; justify-content: center; }
+.hero-visual { width: 360px; height: 360px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 120px; position: relative; box-shadow: 0 0 80px rgba(30,136,229,0.2); animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+.hero-visual::before { content: ''; position: absolute; inset: -2px; border-radius: 26px; background: linear-gradient(135deg, rgba(245,124,0,0.4), rgba(30,136,229,0.2), transparent); z-index: -1; }
+
+/* SECTIONS */
+section { padding: 90px 5%; }
+.section-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+.section-tag::before { content: ''; width: 24px; height: 2px; background: var(--orange); border-radius: 2px; }
+.section-title { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; line-height: 1.2; margin-bottom: 16px; color: var(--blue-deep); }
+.section-subtitle { font-size: 1.05rem; color: var(--gray); line-height: 1.7; max-width: 560px; }
+.section-header { margin-bottom: 56px; }
+.section-header.center { text-align: center; }
+.section-header.center .section-tag { justify-content: center; margin: 0 auto 12px; }
+.section-header.center .section-subtitle { margin: 0 auto; }
+
+/* ABOUT */
+#about { background: var(--off-white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.about-visual { position: relative; }
+.about-img-card { background: linear-gradient(135deg, var(--blue-mid), var(--blue-bright)); border-radius: 20px; height: 380px; display: flex; align-items: center; justify-content: center; font-size: 100px; position: relative; overflow: hidden; }
+.about-img-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 50%; background: linear-gradient(transparent, rgba(0,0,0,0.3)); }
+.about-badge-float { position: absolute; bottom: -20px; right: -20px; background: var(--orange); color: var(--white); padding: 18px 24px; border-radius: 16px; box-shadow: 0 8px 32px rgba(245,124,0,0.4); text-align: center; min-width: 120px; }
+.about-badge-float .big { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; display: block; }
+.about-badge-float .sm { font-size: 0.78rem; font-weight: 500; opacity: 0.9; }
+.about-features { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+.about-feat { display: flex; align-items: flex-start; gap: 14px; padding: 16px; background: var(--white); border-radius: 12px; border: 1px solid var(--gray-light); transition: box-shadow 0.2s, transform 0.2s; }
+.about-feat:hover { box-shadow: 0 4px 20px var(--shadow); transform: translateX(4px); }
+.about-feat-icon { width: 40px; height: 40px; min-width: 40px; background: linear-gradient(135deg, var(--blue-bright), var(--blue-electric)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.about-feat h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 2px; }
+.about-feat p { font-size: 0.83rem; color: var(--gray); line-height: 1.5; }
+
+/* PRODUCTS */
+#products { background: var(--white); }
+.products-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+.filter-btn { padding: 8px 22px; border-radius: 50px; border: 1.5px solid var(--gray-light); background: var(--white); color: var(--gray); font-family: 'Syne', sans-serif; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--blue-bright); border-color: var(--blue-bright); color: var(--white); }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+.product-card { background: var(--white); border-radius: 16px; border: 1px solid var(--gray-light); overflow: hidden; transition: box-shadow 0.3s, transform 0.3s; cursor: pointer; }
+.product-card:hover { box-shadow: 0 12px 40px var(--shadow); transform: translateY(-6px); }
+.product-img { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 72px; position: relative; overflow: hidden; }
+.product-img.inv { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+.product-img.bat { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+.product-img.sol { background: linear-gradient(135deg, #fff8e1, #ffe082); }
+.product-badge { position: absolute; top: 12px; left: 12px; background: var(--orange); color: var(--white); font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 50px; letter-spacing: 0.04em; }
+.product-body { padding: 20px; }
+.product-cat { font-size: 0.75rem; color: var(--blue-electric); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.product-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: var(--blue-deep); }
+.product-desc { font-size: 0.84rem; color: var(--gray); line-height: 1.55; margin-bottom: 16px; }
+.product-footer { display: flex; align-items: center; justify-content: space-between; }
+.product-price { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--orange); }
+.product-price span { font-size: 0.78rem; color: var(--gray); font-weight: 400; font-family: 'DM Sans', sans-serif; }
+.btn-card { background: var(--blue-deep); color: var(--white); border: none; padding: 8px 18px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; font-family: 'Syne', sans-serif; transition: background 0.2s; }
+.btn-card:hover { background: var(--blue-bright); }
+
+/* SERVICES */
+#services { background: var(--blue-deep); }
+#services .section-title { color: var(--white); }
+#services .section-subtitle { color: rgba(255,255,255,0.55); }
+#services .section-tag { color: var(--orange-light); }
+#services .section-tag::before { background: var(--orange-light); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+.service-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px 28px; transition: background 0.3s, border-color 0.3s, transform 0.3s; position: relative; overflow: hidden; }
+.service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--orange), var(--orange-bright)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+.service-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.15); transform: translateY(-4px); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, rgba(245,124,0,0.2), rgba(245,124,0,0.1)); border: 1px solid rgba(245,124,0,0.3); display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 20px; }
+.service-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+.service-card p { font-size: 0.87rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+/* WHY US */
+#why { background: var(--off-white); }
+.why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+.why-card { background: var(--white); border-radius: 16px; padding: 28px 24px; text-align: center; border: 1px solid var(--gray-light); transition: box-shadow 0.3s, transform 0.3s; }
+.why-card:hover { box-shadow: 0 8px 32px var(--shadow); transform: translateY(-4px); }
+.why-icon { width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, var(--blue-bright), var(--blue-electric)); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 18px; }
+.why-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; color: var(--blue-deep); }
+.why-card p { font-size: 0.84rem; color: var(--gray); line-height: 1.6; }
+
+/* TESTIMONIALS */
+#testimonials { background: var(--white); }
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.testi-card { background: var(--off-white); border-radius: 16px; padding: 28px; border: 1px solid var(--gray-light); transition: box-shadow 0.3s, transform 0.3s; }
+.testi-card:hover { box-shadow: 0 8px 32px var(--shadow); transform: translateY(-4px); }
+.testi-stars { color: var(--orange-bright); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+.testi-quote { font-size: 0.92rem; color: #445; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--blue-bright), var(--blue-electric)); display: flex; align-items: center; justify-content: center; color: var(--white); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; }
+.testi-name { font-weight: 700; font-size: 0.9rem; }
+.testi-loc { font-size: 0.78rem; color: var(--gray); }
+
+/* CONTACT */
+#contact { background: var(--off-white); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.contact-info { display: flex; flex-direction: column; gap: 20px; }
+.contact-block { display: flex; gap: 16px; align-items: flex-start; background: var(--white); padding: 20px; border-radius: 14px; border: 1px solid var(--gray-light); }
+.contact-block-icon { width: 48px; height: 48px; min-width: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--orange), var(--orange-bright)); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.contact-block h4 { font-size: 0.85rem; color: var(--gray); margin-bottom: 4px; }
+.contact-block p { font-size: 0.95rem; font-weight: 500; color: var(--blue-deep); }
+.map-wrap { border-radius: 14px; overflow: hidden; height: 220px; position: relative; border: 1px solid var(--gray-light); }
+.map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+.map-wrap .map-btn { position: absolute; bottom: 10px; right: 10px; background: var(--orange); color: white; padding: 6px 14px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+.contact-form { background: var(--white); padding: 36px; border-radius: 20px; border: 1px solid var(--gray-light); }
+.contact-form h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; color: var(--blue-deep); }
+.contact-form .sub { font-size: 0.87rem; color: var(--gray); margin-bottom: 28px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--blue-deep); margin-bottom: 6px; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 11px 14px; border: 1.5px solid var(--gray-light); border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text); background: var(--off-white); outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--blue-electric); box-shadow: 0 0 0 3px rgba(30,136,229,0.1); background: var(--white); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.btn-submit { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--blue-bright), var(--blue-electric)); color: var(--white); border: none; border-radius: 10px; font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s, transform 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-submit:hover { opacity: 0.92; transform: translateY(-2px); }
+#form-success { display: none; text-align: center; padding: 20px; color: #2e7d32; font-weight: 600; font-size: 0.95rem; background: #e8f5e9; border-radius: 10px; margin-top: 12px; }
+
+/* FOOTER */
+footer { background: var(--blue-deep); padding: 60px 5% 0; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; }
+.footer-brand p { font-size: 0.87rem; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 260px; margin-top: 14px; }
+.footer-social { display: flex; gap: 10px; margin-top: 20px; }
+.social-btn { width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 16px; text-decoration: none; transition: background 0.2s; }
+.social-btn:hover { background: var(--orange); border-color: var(--orange); }
+.footer-col h4 { font-size: 0.85rem; font-weight: 700; color: var(--white); margin-bottom: 18px; letter-spacing: 0.06em; text-transform: uppercase; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul a { font-size: 0.87rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+.footer-col ul a:hover { color: var(--orange-light); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.3); }
+.footer-bottom a { color: var(--orange-light); text-decoration: none; }
+
+/* SCROLL TOP */
+#scrollTop { position: fixed; bottom: 28px; right: 28px; width: 44px; height: 44px; border-radius: 12px; background: var(--orange); color: var(--white); border: none; cursor: pointer; font-size: 18px; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(245,124,0,0.4); z-index: 900; transition: transform 0.2s; }
+#scrollTop:hover { transform: translateY(-3px); }
+#scrollTop.visible { display: flex; }
+
+/* REVEAL ANIMATION */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero-image-wrap { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  section { padding: 70px 5%; }
+}
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 20px; }
+}
+</style>
+</head>
+<a href="https://wa.me/918808239636" target="_blank"
+style="position:fixed;bottom:90px;right:25px;background:#25D366;
+color:white;width:55px;height:55px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+font-size:26px;z-index:999;">
+💬
+</a>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <span>Manu <em>Enterprises</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">🏠 Home</a>
+  <a href="#about" onclick="closeMenu()">👥 About Us</a>
+  <a href="#products" onclick="closeMenu()">🔋 Products</a>
+  <a href="#services" onclick="closeMenu()">🔧 Services</a>
+  <a href="#why" onclick="closeMenu()">⭐ Why Choose Us</a>
+  <a href="#testimonials" onclick="closeMenu()">💬 Reviews</a>
+  <a href="#contact" onclick="closeMenu()">📞 Contact Us</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Trusted Power Backup Experts Since 2006</div>
+    <h1 class="hero-title">Power Your Life with <span class="accent">Reliable Backup</span> Solutions</h1>
+    <p class="hero-subtitle">Manu Enterprises brings you genuine Luminous inverters, batteries, and solar solutions to keep your home and business running — no matter what.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">⚡ View Products</a>
+      <a href="#contact" class="btn-secondary">📞 Contact Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">20+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">5000+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">Luminous</div>
+        <div class="stat-label">Authorised Dealer</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Support Available</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image-wrap">
+    <div class="hero-visual">⚡</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-img-card">🔋</div>
+      <div class="about-badge-float">
+        <span class="big">16+</span>
+        <span class="sm">Years Trusted</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-tag">About Us</div>
+      <h2 class="section-title">Powering Homes &amp; Businesses Since 2008</h2>
+      <p style="font-size:1rem;color:var(--gray);line-height:1.75;margin-bottom:24px;">
+        Manu Enterprises was founded with a simple mission: to provide every household and business in Fatehpur district with reliable, affordable, and high-quality power backup solutions. Over 16 years, we have grown into one of the most trusted names in the region — stocking genuine Luminous products and offering end-to-end services from purchase to installation to maintenance.
+      </p>
+      <p style="font-size:1rem;color:var(--gray);line-height:1.75;margin-bottom:32px;">
+        We believe that power should never be a problem. With a dedicated team of certified technicians and a customer-first approach, we ensure every client gets the right solution for their needs and budget.
+      </p>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="about-feat-icon">🎯</div>
+          <div>
+            <h4>Our Mission</h4>
+            <p>Providing reliable and affordable power backup solutions to every home and business.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🏆</div>
+          <div>
+            <h4>Our Vision</h4>
+            <p>To be Fatehpur's #1 power backup provider, trusted for quality and service excellence.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">❤️</div>
+          <div>
+            <h4>Customer First</h4>
+            <p>5000+ satisfied customers across residential and commercial segments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header center reveal">
+    <div class="section-tag">Our Products</div>
+    <h2 class="section-title">Top-Quality Power Solutions</h2>
+    <p class="section-subtitle">Authorised Luminous dealer for inverters &amp; batteries. Solar solutions also available.</p>
+  </div>
+  <div class="products-filter reveal">
+    <button class="filter-btn active" onclick="filterProducts('all',this)">All Products</button>
+    <button class="filter-btn" onclick="filterProducts('inverter',this)">⚡ Inverters</button>
+    <button class="filter-btn" onclick="filterProducts('battery',this)">🔋 Batteries</button>
+    <button class="filter-btn" onclick="filterProducts('solar',this)">☀️ Solar Solutions</button>
+  </div>
+  <div class="products-grid" id="productsGrid">
+
+    <div class="product-card reveal" data-cat="inverter">
+      <div class="product-img inv">⚡<span class="product-badge">Bestseller</span></div>
+      <div class="product-body">
+        <div class="product-cat">Inverter · Luminous</div>
+        <div class="product-name">Luminous Zelio+ 1100 VA</div>
+        <div class="product-desc">Pure sine wave inverter ideal for home use. Supports 3–4 fans, 6–8 LED lights, and a TV with ease.</div>
+        <div class="product-footer">
+          <div class="product-price">₹5,499 <span>onwards</span></div>
+          <button class="btn-card">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="inverter">
+      <div class="product-img inv">🔌</div>
+      <div class="product-body">
+        <div class="product-cat">Inverter · Luminous</div>
+        <div class="product-name">Luminous Cruze+ 2KVA</div>
+        <div class="product-desc">High-capacity pure sine wave inverter for large homes. Supports ACs, refrigerators, and heavy loads.</div>
+        <div class="product-footer">
+          <div class="product-price">₹9,800 <span>onwards</span></div>
+          <button class="btn-card">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="inverter">
+      <div class="product-img inv">💡</div>
+      <div class="product-body">
+        <div class="product-cat">Inverter · Luminous</div>
+        <div class="product-name">Luminous Eco Watt Neo 700 VA</div>
+        <div class="product-desc">Compact and energy-efficient inverter for small homes. Smart overload protection and fast charging.</div>
+        <div class="product-footer">
+          <div class="product-price">₹3,899 <span>onwards</span></div>
+          <button class="btn-card">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="battery">
+      <div class="product-img bat">🔋<span class="product-badge">Popular</span></div>
+      <div class="product-body">
+        <div class="product-cat">Battery · Luminous</div>
+        <div class="product-name">Luminous RC 18000 150Ah</div>
+        <div class="product-desc">High-capacity tubular battery with advanced technology for faster charging and longer shelf life.</div>
+        <div class="product-footer">
+          <div class="product-price">₹11,800 <span>onwards</span></div>
+          <button class="btn-card">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="battery">
+      <div class="product-img bat">🪫</div>
+      <div class="product-body">
+        <div class="product-cat">Battery · Luminous</div>
+        <div class="product-name">Luminous Shakti Charge 200Ah</div>
+        <div class="product-desc">Heavy-duty tubular battery for commercial use. Deep cycle design for areas with frequent power cuts.</div>
+        <div class="product-footer">
+          <div class="product-price">₹16,500 <span>onwards</span></div>
+          <button class="btn-card">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="battery">
+      <div class="product-img bat">⚡</div>
+      <div class="product-body">
+        <div class="product-cat">Battery · Luminous</div>
+        <div class="product-name">Luminous ILTT 26066 200Ah</div>
+        <div class="product-desc">Tall tubular battery built for long backup. Ideal for homes facing 8+ hour outages with minimal maintenance.</div>
+        <div class="product-footer">
+          <div class="product-price">₹14,200 <span>onwards</span></div>
+          <button class="btn-card">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="solar">
+      <div class="product-img sol">☀️<span class="product-badge">New</span></div>
+      <div class="product-body">
+        <div class="product-cat">Solar Solution</div>
+        <div class="product-name">1 kW Solar Rooftop Kit</div>
+        <div class="product-desc">Complete solar panel kit with inverter and mounting structure. Ideal for small homes — save on bills.</div>
+        <div class="product-footer">
+          <div class="product-price">₹65,000 <span>onwards</span></div>
+          <button class="btn-card">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="solar">
+      <div class="product-img sol">🌞</div>
+      <div class="product-body">
+        <div class="product-cat">Solar Solution</div>
+        <div class="product-name">3 kW On-Grid Solar System</div>
+        <div class="product-desc">Grid-tied solar system for medium homes. Sell excess power back and drastically cut electricity costs.</div>
+        <div class="product-footer">
+          <div class="product-price">₹1,80,000 <span>onwards</span></div>
+          <button class="btn-card">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="solar">
+      <div class="product-img sol">🔆</div>
+      <div class="product-body">
+        <div class="product-cat">Solar Solution</div>
+        <div class="product-name">Solar Street Light Kit</div>
+        <div class="product-desc">All-in-one solar street lighting solution for societies, warehouses, and commercial spaces.</div>
+        <div class="product-footer">
+          <div class="product-price">₹8,500 <span>onwards</span></div>
+          <button class="btn-card">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header center reveal">
+    <div class="section-tag">Our Services</div>
+    <h2 class="section-title">End-to-End Power Solutions</h2>
+    <p class="section-subtitle" style="color:rgba(255,255,255,0.5);">From purchase to installation to long-term maintenance — we're with you every step of the way.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🔧</div>
+      <h3>Professional Installation</h3>
+      <p>Certified technicians ensure safe and proper installation of your inverter and battery systems at home or office, with post-install testing.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🛠️</div>
+      <h3>Maintenance &amp; Repair</h3>
+      <p>Scheduled maintenance plans and on-call repair services to keep your power backup system running at peak performance always.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔄</div>
+      <h3>Battery Replacement</h3>
+      <p>Quick and hassle-free battery replacement service. We handle everything — old battery disposal, new installation, and testing.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">☀️</div>
+      <h3>Solar System Setup</h3>
+      <p>End-to-end solar installation from site assessment, panel mounting, wiring, and government subsidy assistance.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📞</div>
+      <h3>24/7 Customer Support</h3>
+      <p>Our support team is always available via phone, WhatsApp, or email to resolve your queries and schedule visits promptly.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🏠</div>
+      <h3>Home Visit &amp; Survey</h3>
+      <p>Free home visit and power audit to recommend the exact inverter and battery combination suited for your load requirements.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-header center reveal">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">The Manu Enterprises Advantage</h2>
+    <p class="section-subtitle">We don't just sell products — we provide complete peace of mind with every purchase.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">🏆</div>
+      <h3>Authorised Luminous Dealer</h3>
+      <p>We are an authorised Luminous dealer — every inverter and battery is 100% genuine with full manufacturer warranty.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">💰</div>
+      <h3>Competitive Pricing</h3>
+      <p>Best prices in the market. No hidden charges. EMI options available on select products.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">⚡</div>
+      <h3>Quick Service</h3>
+      <p>Same-day installation and next-day repair response. We value your time as much as you do.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🛡️</div>
+      <h3>Warranty Assured</h3>
+      <p>All products come with manufacturer warranty. We assist with all warranty claims on your behalf.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">👷</div>
+      <h3>Expert Technicians</h3>
+      <p>Our certified team has 10+ years of on-field experience in power backup installations and repairs.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🌱</div>
+      <h3>Eco-Friendly Options</h3>
+      <p>We promote solar and green energy solutions to help you reduce your carbon footprint and bills.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">📦</div>
+      <h3>Wide Range</h3>
+      <p>Full range of Luminous inverters, batteries, and solar products — single destination for all power needs.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🤝</div>
+      <h3>After-Sales Support</h3>
+      <p>Dedicated after-sales team ensures you're never left stranded after purchase. We follow up proactively.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header center reveal">
+    <div class="section-tag">Customer Reviews</div>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-subtitle">Over 5000 happy customers across Fatehpur district and surrounding areas trust Manu Enterprises.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Bought a Luminous inverter and battery combo from Manu Enterprises. Installation was done the same day — very professional team. Excellent service and fair pricing!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">R</div>
+        <div><div class="testi-name">Rahul Verma</div><div class="testi-loc">Civil Lines, Fatehpur</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"I've been their customer for 8 years. They replaced my battery twice and always gave me the best deal. After-sales support is outstanding — they actually call to check in!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div><div class="testi-name">Sunita Agarwal</div><div class="testi-loc">Khaga Road, Fatehpur</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Got a 3kW solar panel installed through them. The entire process from site survey to subsidy application was handled by their team. Saving over ₹1,500 monthly now!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div><div class="testi-name">Manoj Tiwari</div><div class="testi-loc">Bindki, Fatehpur</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★☆</div>
+      <p class="testi-quote">"Needed emergency inverter replacement for my office. They showed up within 2 hours and had everything running. This kind of quick service is rare — highly recommended!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">P</div>
+        <div><div class="testi-name">Priya Sharma</div><div class="testi-loc">Malwan, Fatehpur</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Bought a Luminous 150Ah battery — the price was better than online marketplaces. The technician explained everything clearly and set it up perfectly. Will recommend to all!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div><div class="testi-name">Ajay Mishra</div><div class="testi-loc">Husainganj, Fatehpur</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Very honest shop. They suggested the right 700VA inverter for my small flat instead of overselling. That kind of integrity is truly rare nowadays. Highly satisfied!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">N</div>
+        <div><div class="testi-name">Nisha Singh</div><div class="testi-loc">Asothar, Fatehpur</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Contact Manu Enterprises</h2>
+    <p class="section-subtitle">We're here to help. Reach out for product enquiries, installation bookings, or any support you need.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+
+      <div class="contact-block">
+        <div class="contact-block-icon">👤</div>
+        <div>
+          <h4>Proprietor</h4>
+          <p>Amit Kumar Dwivedi</p>
+          <p style="font-size:0.82rem;color:var(--gray);margin-top:2px;">Owner &amp; Managing Director</p>
+        </div>
+      </div>
+
+      <div class="contact-block">
+        <div class="contact-block-icon">📞</div>
+        <div>
+          <h4>Phone &amp; WhatsApp</h4>
+          <p>
+            <a href="tel:+918808239636" style="color:var(--blue-deep);text-decoration:none;font-weight:600;">+91 88082 39636</a>
+            &nbsp;|&nbsp;
+            <a href="tel:+919161863131" style="color:var(--blue-deep);text-decoration:none;font-weight:600;">+91 91618 63131</a>
+          </p>
+          <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+            <a href="tel:+918808239636" style="display:inline-flex;align-items:center;gap:6px;background:var(--blue-deep);color:white;padding:7px 14px;border-radius:8px;font-size:0.82rem;font-weight:600;text-decoration:none;">📞 Call 1</a>
+            <a href="tel:+919161863131" style="display:inline-flex;align-items:center;gap:6px;background:var(--blue-bright);color:white;padding:7px 14px;border-radius:8px;font-size:0.82rem;font-weight:600;text-decoration:none;">📞 Call 2</a>
+            <a href="https://wa.me/918808239636" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#25D366;color:white;padding:7px 14px;border-radius:8px;font-size:0.82rem;font-weight:600;text-decoration:none;">💬 WhatsApp</a>
+          </div>
+          <p style="font-size:0.82rem;color:var(--gray);margin-top:8px;">Mon–Sat, 9 AM – 7 PM</p>
+        </div>
+      </div>
+
+      <div class="contact-block">
+        <div class="contact-block-icon">📧</div>
+        <div>
+          <h4>Email Us</h4>
+          <p><a href="mailto:dwivediamit345@gmail.com" style="color:var(--blue-deep);text-decoration:none;">dwivediamit345@gmail.com</a></p>
+          <p style="font-size:0.82rem;color:var(--gray);margin-top:2px;">We reply within 24 hours</p>
+        </div>
+      </div>
+
+      <div class="contact-block">
+        <div class="contact-block-icon">📍</div>
+        <div>
+          <h4>Visit Our Store</h4>
+          <p>Rae Bareli, Uttar Pradesh – 229206</p>
+          <a href="https://maps.app.goo.gl/g3gz7jBWvzHXVzk2A" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--orange);color:white;padding:7px 16px;border-radius:8px;font-size:0.82rem;font-weight:600;text-decoration:none;">🗺️ Open in Google Maps</a>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <iframe src="https://maps.google.com/maps?q=26.161833,80.967500&output=embed&z=16" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a href="https://maps.app.goo.gl/g3gz7jBWvzHXVzk2A" target="_blank" class="map-btn">📍 View Exact Location</a>
+      </div>
+
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>Send Us a Message</h3>
+      <p class="sub">Fill in your details and we'll connect via WhatsApp within a few hours.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" id="cName" placeholder="e.g. Rahul Verma" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="cPhone" placeholder="+91 XXXXX XXXXX" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="cEmail" placeholder="you@email.com" />
+      </div>
+      <div class="form-group">
+        <label>I'm Interested In</label>
+        <select id="cService">
+          <option value="">Select a product/service…</option>
+          <option>Inverter Purchase</option>
+          <option>Battery Purchase</option>
+          <option>Solar System</option>
+          <option>Installation Service</option>
+          <option>Maintenance / Repair</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="cMessage" placeholder="Tell us what you need — load requirements, location, budget, etc."></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitForm()">💬 Send via WhatsApp</button>
+      <div id="form-success">✅ Opening WhatsApp with your message…</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo">
+        <div class="nav-logo-icon">⚡</div>
+        <span>Manu <em>Enterprises</em></span>
+      </a>
+      <p>Your trusted Luminous power backup partner in Fatehpur, UP since 2008. Quality products, expert service, and customer care that lasts a lifetime.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" title="Facebook">📘</a>
+        <a href="#" class="social-btn" title="Instagram">📸</a>
+        <a href="https://wa.me/918808239636" target="_blank" class="social-btn" title="WhatsApp">💬</a>
+        <a href="#" class="social-btn" title="YouTube">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#products">Luminous Inverters</a></li>
+        <li><a href="#products">Luminous Batteries</a></li>
+        <li><a href="#products">Solar Panels</a></li>
+        <li><a href="#products">Solar Kits</a></li>
+        <li><a href="#products">UPS Systems</a></li>
+        <li><a href="#products">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+918808239636">📞 +91 88082 39636</a></li>
+        <li><a href="tel:+919161863131">📞 +91 91618 63131</a></li>
+        <li><a href="https://wa.me/918808239636" target="_blank">💬 WhatsApp Us</a></li>
+        <li><a href="mailto:dwivediamit345@gmail.com">📧 dwivediamit345@gmail.com</a></li>
+        <li><a href="https://maps.app.goo.gl/g3gz7jBWvzHXVzk2A" target="_blank">📍 View on Google Maps</a></li>
+        <li><a href="#contact">🕐 Mon–Sat: 9AM–7PM Friday closed</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Manu Enterprises · Prop: Amit Kumar Dwivedi. All rights reserved.</p>
+    <p>Made with ❤️ in Raebareli, UP | <a href="#">Privacy Policy</a> · <a href="#">Terms</a></p>
+  </div>
+</footer>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open');}
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),60);});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+document.querySelectorAll('.products-grid,.services-grid,.why-grid,.testi-grid').forEach(g=>{
+  [...g.children].forEach((c,i)=>c.style.transitionDelay=(i*0.07)+'s');
+});
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('scrollTop').classList.toggle('visible',window.scrollY>400);
+});
+
+function filterProducts(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+  });
+}
+
+document.querySelectorAll('.btn-card').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    const name=this.closest('.product-card').querySelector('.product-name').textContent;
+    document.getElementById('cService').value='';
+    document.getElementById('cMessage').value='I am interested in: '+name;
+    document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  });
+});
+
+function submitForm(){
+  const name=document.getElementById('cName').value.trim();
+  const phone=document.getElementById('cPhone').value.trim();
+  if(!name||!phone){alert('Please enter your name and phone number.');return;}
+  const service=document.getElementById('cService').value;
+  const email=document.getElementById('cEmail').value.trim();
+  const msg=document.getElementById('cMessage').value.trim();
+  let txt='Hello Manu Enterprises!%0A%0A';
+  txt+='Name: '+encodeURIComponent(name)+'%0A';
+  txt+='Phone: '+encodeURIComponent(phone)+'%0A';
+  if(email)txt+='Email: '+encodeURIComponent(email)+'%0A';
+  if(service)txt+='Interested in: '+encodeURIComponent(service)+'%0A';
+  if(msg)txt+='Message: '+encodeURIComponent(msg);
+  document.getElementById('form-success').style.display='block';
+  setTimeout(()=>window.open('https://wa.me/918808239636?text='+txt,'_blank'),400);
+  setTimeout(()=>{
+    document.getElementById('form-success').style.display='none';
+    ['cName','cPhone','cEmail','cMessage'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('cService').value='';
+  },4000);
+}
+</script>
+</body>
+</html>
